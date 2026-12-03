@@ -132,6 +132,3 @@ TW_DEVICE_VERSION := 1-D423
 
 
 
-TARGET_SYSTEM_PROP += $(LOCAL_PATH)/system.prop
-
-TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/recovery.fstab
