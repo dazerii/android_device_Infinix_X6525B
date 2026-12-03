@@ -1,0 +1,9 @@
+/boot emmc /dev/block/by-name/boot flags=display="Boot";backup=1;flashimg=1;slotselect
+/dtbo emmc /dev/block/by-name/dtbo flags=display="Dtbo";backup=1;flashimg=1;slotselect
+/vbmeta emmc /dev/block/by-name/vbmeta flags=display="Vbmeta";backup=1;flashimg=1;slotselect
+/lk emmc /dev/block/by-name/lk flags=display="LK";backup=1;flashimg=1;slotselect
+/metadata ext4 /dev/block/by-name/md_udc flags=display="Metadata";backup=0
+/nvdata ext4 /dev/block/by-name/nvdata flags=display="Nvdata";backup=1
+/nvcfg ext4 /dev/block/by-name/nvcfg flags=display="Nvcfg";backup=1
+/persist ext4 /dev/block/by-name/persist flags=display="Persist";backup=1
+/usb_otg auto /dev/block/sda1 flags=display="USB OTG";storage;wipeingui;removable

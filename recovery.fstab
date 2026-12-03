@@ -1,12 +1,10 @@
-/system         ext4      system                                              flags=display=system;logical;slotselect
-/system         erofs     system                                              flags=display=system;logical;slotselect
-/system_ext     ext4      system_ext                                          flags=display=system_ext;logical;slotselect
-/system_ext     erofs     system_ext                                          flags=display=system_ext;logical;slotselect
-/vendor         ext4      vendor                                              flags=display=vendor;logical;slotselect
-/vendor         erofs     vendor                                              flags=display=vendor;logical;slotselect
-/product        ext4      product                                             flags=display=product;logical;slotselect
-/product        erofs     product                                             flags=display=product;logical;slotselect
-/metadata       ext4      /dev/block/platform/bootdevice/by-name/md_udc       flags=display=metadata
-/data           f2fs      /dev/block/platform/bootdevice/by-name/userdata     flags=display=data
-/misc           emmc      /dev/block/platform/bootdevice/by-name/para         flags=display=misc
-/boot           emmc      /dev/block/platform/bootdevice/by-name/boot         flags=display=boot;slotselect
+system /system erofs ro wait,logical,first_stage_mount,slotselect
+system_ext /system_ext erofs ro wait,logical,first_stage_mount,slotselect
+vendor /vendor erofs ro wait,logical,first_stage_mount,slotselect
+product /product erofs ro wait,logical,first_stage_mount,slotselect
+/dev/block/by-name/md_udc /metadata ext4 noatime,nosuid,nodev,discard wait,check,formattable,first_stage_mount
+/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard,noflush_merge,reserve_root=134217,resgid=1065,inlinecrypt latemount,wait,check,quota,reservedsize=128M,formattable,resize,checkpoint=fs,fileencryption=aes-256-xts:aes-256-cts:v2,keydirectory=/metadata/vold/metadata_encryption
+/dev/block/by-name/boot /boot emmc defaults first_stage_mount,nofail,slotselect
+/dev/block/by-name/nvdata /mnt/vendor/nvdata ext4 noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc wait,check,formattable
+/dev/block/by-name/nvcfg /mnt/vendor/nvcfg ext4 noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc wait,check,formattable
+/dev/block/by-name/persist /mnt/vendor/persist ext4 noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc wait,check,formattable
