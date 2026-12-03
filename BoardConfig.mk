@@ -5,6 +5,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 PB_OFFICIAL := false
+PB_DISABLE_DEFAULT_DM_VERITY := true
 DEVICE_PATH := device/infinix/X6525B
 
 # For building with minimal manifest
